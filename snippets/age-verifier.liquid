@@ -1,0 +1,68 @@
+{% comment %}
+  Joy Theme - Age Verifier Snippet
+{% endcomment %}
+
+{%- if settings.enable_age_verifier -%}
+  <div
+    class="age-verifier"
+    style="--age-verifier-background: {{ settings.age_verifier_background }}; --age-verifier-text-color: {{ settings.age_verifier_text_color }};"
+  >
+    <div class="age-verifier__content">
+      {%- if settings.age_verifier_logo != blank -%}
+        <img
+          src="{{ settings.age_verifier_logo | image_url: width: 400 }}"
+          alt="{{ shop.name }}"
+          class="age-verifier__logo"
+          loading="eager"
+        >
+      {%- endif -%}
+
+      <h2 class="age-verifier__title">{{ settings.age_verifier_title | escape }}</h2>
+
+      <div class="age-verifier__text">
+        {{ settings.age_verifier_text }}
+      </div>
+
+      <div class="age-verifier__buttons">
+        <button type="button" class="age-verifier__button age-verifier__button--enter button button--primary">
+          {{ settings.age_verifier_enter_btn | escape }}
+        </button>
+        <button type="button" class="age-verifier__button age-verifier__button--exit button button--secondary">
+          {{ settings.age_verifier_exit_btn | escape }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const ageVerifier = document.querySelector('.age-verifier');
+      const enterButton = document.querySelector('.age-verifier__button--enter');
+      const exitButton = document.querySelector('.age-verifier__button--exit');
+
+      if (!ageVerifier) return;
+
+      // Check if already verified
+      const verified = localStorage.getItem('ageVerified');
+      if (verified) {
+        ageVerifier.style.display = 'none';
+        return;
+      }
+
+      // Enter button
+      if (enterButton) {
+        enterButton.addEventListener('click', function() {
+          localStorage.setItem('ageVerified', 'true');
+          ageVerifier.style.display = 'none';
+        });
+      }
+
+      // Exit button
+      if (exitButton) {
+        exitButton.addEventListener('click', function() {
+          window.location.href = 'https://www.google.com';
+        });
+      }
+    });
+  </script>
+{%- endif -%}

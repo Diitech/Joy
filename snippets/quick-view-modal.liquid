@@ -1,0 +1,130 @@
+{% comment %}
+  Joy Theme - Quick View Modal Snippet
+{% endcomment %}
+
+{%- if settings.enable_quick_view -%}
+  <div class="quick-view-modal" id="QuickViewModal" role="dialog" aria-modal="true" aria-label="{{ 'products.product.quick_view' | t }}">
+    <div class="quick-view-modal__overlay"></div>
+    <div class="quick-view-modal__content">
+      <button type="button" class="quick-view-modal__close" aria-label="{{ 'accessibility.close' | t }}">
+        {% render 'icon-close' %}
+      </button>
+      <div class="quick-view-modal__media">
+        <img class="quick-view-modal__image" src="" alt="" loading="lazy">
+      </div>
+      <div class="quick-view-modal__info">
+        <h2 class="quick-view-modal__title"></h2>
+        <div class="quick-view-modal__price"></div>
+        <div class="quick-view-modal__description"></div>
+        <form class="quick-view-modal__form" action="/cart/add" method="post">
+          <select name="id" class="quick-view-modal__variants field__input"></select>
+          <button type="submit" class="quick-view-modal__add-button button button--primary">
+            {{ 'products.product.add_to_cart' | t }}
+          </button>
+        </form>
+        <a href="" class="quick-view-modal__link link">
+          {{ 'products.product.view_full_details' | t }}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const modal = document.getElementById('QuickViewModal');
+      const overlay = modal.querySelector('.quick-view-modal__overlay');
+      const closeButton = modal.querySelector('.quick-view-modal__close');
+      const image = modal.querySelector('.quick-view-modal__image');
+      const title = modal.querySelector('.quick-view-modal__title');
+      const price = modal.querySelector('.quick-view-modal__price');
+      const description = modal.querySelector('.quick-view-modal__description');
+      const variants = modal.querySelector('.quick-view-modal__variants');
+      const form = modal.querySelector('.quick-view-modal__form');
+      const link = modal.querySelector('.quick-view-modal__link');
+
+      // Open modal
+      document.querySelectorAll('[data-quick-view]').forEach(button => {
+        button.addEventListener('click', async function(e) {
+          e.preventDefault();
+          const handle = this.dataset.quickView;
+
+          try {
+            const response = await fetch(`/products/${handle}.js`);
+            const product = await response.json();
+
+            // Populate modal
+            image.src = product.images[0] || '';
+            image.alt = product.title;
+            title.textContent = product.title;
+
+            // Price
+            if (product.compare_at_price > product.price) {
+              price.innerHTML = `<span class="sale-price">${formatMoney(product.price)}</span> <s>${formatMoney(product.compare_at_price)}</s>`;
+            } else {
+              price.textContent = formatMoney(product.price);
+            }
+
+            description.innerHTML = product.description.substring(0, 200) + '...';
+            link.href = product.url;
+
+            // Variants
+            variants.innerHTML = product.variants.map(variant => `
+              <option value="${variant.id}" ${!variant.available ? 'disabled' : ''}>
+                ${variant.title} ${!variant.available ? '- Sold out' : ''}
+              </option>
+            `).join('');
+
+            modal.classList.add('quick-view-modal--open');
+            document.body.style.overflow = 'hidden';
+          } catch (error) {
+            console.error('Error loading product:', error);
+          }
+        });
+      });
+
+      // Close modal
+      function closeModal() {
+        modal.classList.remove('quick-view-modal--open');
+        document.body.style.overflow = '';
+      }
+
+      overlay.addEventListener('click', closeModal);
+      closeButton.addEventListener('click', closeModal);
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('quick-view-modal--open')) {
+          closeModal();
+        }
+      });
+
+      // Form submission
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const formData = new FormData(form);
+
+        try {
+          const response = await fetch('/cart/add.js', {
+            method: 'POST',
+            body: formData
+          });
+
+          if (response.ok) {
+            closeModal();
+            document.dispatchEvent(new CustomEvent('cart:updated'));
+            if (window.cartDrawer) {
+              window.cartDrawer.open();
+            }
+          }
+        } catch (error) {
+          console.error('Error adding to cart:', error);
+        }
+      });
+
+      function formatMoney(cents) {
+        const format = window.theme?.moneyFormat || '${{amount}}';
+        const value = (cents / 100).toFixed(2);
+        return format.replace('{{amount}}', value);
+      }
+    });
+  </script>
+{%- endif -%}

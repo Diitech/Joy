@@ -1,0 +1,35 @@
+{
+  "sections": {
+    "main-page": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "contact-form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Contact Us",
+        "text": "Have a question? We'd love to hear from you. Send us a message and we'll respond as soon as possible.",
+        "show_phone": true,
+        "show_company": false,
+        "show_subject": true,
+        "show_order_number": false,
+        "color_scheme": "background-1"
+      }
+    },
+    "contact-info": {
+      "type": "contact-info",
+      "settings": {
+        "show_email": true,
+        "show_phone": true,
+        "show_address": true,
+        "show_hours": true,
+        "color_scheme": "background-2"
+      }
+    }
+  },
+  "order": [
+    "main-page",
+    "contact-form",
+    "contact-info"
+  ]
+}

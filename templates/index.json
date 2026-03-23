@@ -1,0 +1,150 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {}
+    },
+    "header": {
+      "type": "header",
+      "settings": {}
+    },
+    "slideshow": {
+      "type": "slideshow",
+      "blocks": {
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "heading": "Welcome to Joy",
+            "subheading": "Discover our latest collection",
+            "button_label": "Shop Now",
+            "button_link": "/collections/all",
+            "text_alignment": "center",
+            "vertical_alignment": "middle"
+          }
+        },
+        "slide-2": {
+          "type": "slide",
+          "settings": {
+            "heading": "New Arrivals",
+            "subheading": "Check out what's new this season",
+            "button_label": "Explore",
+            "button_link": "/collections/new-arrivals",
+            "text_alignment": "center",
+            "vertical_alignment": "middle"
+          }
+        }
+      },
+      "block_order": ["slide-1", "slide-2"],
+      "settings": {
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "show_navigation": true,
+        "show_bullets": true
+      }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Featured Products",
+        "collection": "frontpage",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "columns_mobile": 2,
+        "show_view_all": true,
+        "enable_quick_add": true
+      }
+    },
+    "featured-collections": {
+      "type": "featured-collections",
+      "settings": {
+        "title": "Shop by Category",
+        "collections": ["all", "new-arrivals", "bestsellers"],
+        "columns_desktop": 3,
+        "columns_mobile": 1
+      }
+    },
+    "promo-banner": {
+      "type": "promo-banner",
+      "settings": {
+        "text": "Free shipping on orders over $50! Use code: FREESHIP",
+        "background_color": "#121212",
+        "text_color": "#FFFFFF",
+        "show_close_button": true
+      }
+    },
+    "countdown-timer": {
+      "type": "countdown-timer",
+      "settings": {
+        "title": "Limited Time Offer",
+        "end_date": "2026-12-31T23:59:59",
+        "background_color": "#f3f3f3",
+        "text_color": "#121212"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial-1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Amazing products and fast shipping! Will definitely shop here again.",
+            "author": "Jane Doe",
+            "rating": 5
+          }
+        },
+        "testimonial-2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Great quality and excellent customer service. Highly recommended!",
+            "author": "John Smith",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": ["testimonial-1", "testimonial-2"],
+      "settings": {
+        "title": "What Our Customers Say",
+        "columns_desktop": 2
+      }
+    },
+    "blog-posts": {
+      "type": "blog-posts",
+      "settings": {
+        "title": "Latest from the Blog",
+        "blog": "news",
+        "posts_to_show": 3,
+        "columns_desktop": 3,
+        "columns_mobile": 1,
+        "show_image": true,
+        "show_date": true,
+        "show_author": true,
+        "show_excerpt": true
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Subscribe to Our Newsletter",
+        "text": "Get the latest updates on new products and upcoming sales",
+        "button_label": "Subscribe"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header",
+    "slideshow",
+    "featured-collection",
+    "promo-banner",
+    "featured-collections",
+    "countdown-timer",
+    "testimonials",
+    "blog-posts",
+    "newsletter",
+    "footer"
+  ]
+}

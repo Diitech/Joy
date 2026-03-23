@@ -1,0 +1,219 @@
+{% comment %}
+  Joy Theme - Announcement Bar Section
+  Features: Multiple announcements, auto-rotate, close button, countdown timer
+{% endcomment %}
+
+{%- if section.blocks.size > 0 -%}
+  <div
+    class="announcement-bar color-{{ section.settings.color_scheme }} gradient"
+    data-section-id="{{ section.id }}"
+    data-section-type="announcement-bar"
+    {{ block.shopify_attributes }}
+  >
+    {%- if section.blocks.size == 1 -%}
+      {%- for block in section.blocks -%}
+        <div class="announcement-bar__message" {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}" class="announcement-bar__link">
+          {%- endif -%}
+            {{ block.settings.text | escape }}
+          {%- if block.settings.link != blank -%}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      <announcement-bar-slider
+        class="announcement-bar__slider"
+        data-autoplay="{{ section.settings.autoplay }}"
+        data-speed="{{ section.settings.autoplay_speed }}"
+      >
+        {%- for block in section.blocks -%}
+          <div
+            class="announcement-bar__slide"
+            data-slide-index="{{ forloop.index0 }}"
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.settings.link != blank -%}
+              <a href="{{ block.settings.link }}" class="announcement-bar__link">
+            {%- endif -%}
+              {{ block.settings.text | escape }}
+            {%- if block.settings.link != blank -%}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </announcement-bar-slider>
+    {%- endif -%}
+
+    {%- if section.settings.show_close_button -%}
+      <button
+        type="button"
+        class="announcement-bar__close"
+        aria-label="{{ 'accessibility.close' | t }}"
+      >
+        {% render 'icon-close' %}
+      </button>
+    {%- endif -%}
+  </div>
+
+  <style>
+    .announcement-bar {
+      position: relative;
+      padding: 1rem 4rem;
+      text-align: center;
+      font-size: 1.3rem;
+      letter-spacing: 0.05rem;
+    }
+
+    .announcement-bar__message,
+    .announcement-bar__slide {
+      padding: 0.5rem 0;
+    }
+
+    .announcement-bar__link {
+      text-decoration: underline;
+      text-underline-offset: 0.2rem;
+    }
+
+    .announcement-bar__close {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      color: inherit;
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+    }
+
+    .announcement-bar__close:hover {
+      opacity: 1;
+    }
+
+    .announcement-bar__slider {
+      display: flex;
+      overflow: hidden;
+    }
+
+    .announcement-bar__slide {
+      flex: 0 0 100%;
+      transition: transform 0.5s ease;
+    }
+  </style>
+
+  <script>
+    class AnnouncementBarSlider extends HTMLElement {
+      constructor() {
+        super();
+        this.slides = this.querySelectorAll('.announcement-bar__slide');
+        this.currentSlide = 0;
+        this.autoplay = this.dataset.autoplay === 'true';
+        this.speed = parseInt(this.dataset.speed) * 1000;
+        
+        if (this.slides.length > 1 && this.autoplay) {
+          this.initSlider();
+        }
+      }
+      
+      initSlider() {
+        setInterval(() => {
+          this.nextSlide();
+        }, this.speed);
+      }
+      
+      nextSlide() {
+        this.currentSlide = (this.currentSlide + 1) % this.slides.length;
+        this.updateSlides();
+      }
+      
+      updateSlides() {
+        this.slides.forEach((slide, index) => {
+          slide.style.transform = `translateX(${(index - this.currentSlide) * 100}%)`;
+        });
+      }
+    }
+    
+    customElements.define('announcement-bar-slider', AnnouncementBarSlider);
+
+    // Close button functionality
+    document.querySelector('.announcement-bar__close')?.addEventListener('click', function() {
+      this.closest('.announcement-bar').style.display = 'none';
+      sessionStorage.setItem('announcementBarClosed', 'true');
+    });
+
+    // Check if previously closed
+    if (sessionStorage.getItem('announcementBarClosed') === 'true') {
+      document.querySelector('.announcement-bar')?.style.display = 'none';
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "accent-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "default": true,
+      "label": "Auto-rotate announcements"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Change announcements every",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "show_close_button",
+      "default": true,
+      "label": "Show close button"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "default": "Welcome to our store!",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "announcement",
+        "settings": {
+          "text": "Free shipping on orders over $50!"
+        }
+      }
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,176 @@
+{
+  "general": {
+    "password_page": {
+      "opening_soon": "Prossima apertura",
+      "spread_the_word": "Spargi la voce",
+      "login_form_heading": "Entra nel negozio usando la password:",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "La tua password",
+      "login_form_submit": "Entra",
+      "signup_form_email_label": "Email",
+      "signup_form_email_placeholder": "Indirizzo email",
+      "signup_form_submit": "Avvisami",
+      "admin_link_html": "Sei il proprietario del negozio? <a href=\"/admin\">Accedi qui</a>",
+      "powered_by_shopify_html": "Questo negozio sarà alimentato da {{ shopify }}"
+    },
+    "social": {
+      "alt_text": {
+        "share_on_facebook": "Condividi su Facebook",
+        "share_on_twitter": "Twitta su Twitter",
+        "share_on_pinterest": "Pinna su Pinterest"
+      },
+      "links": {
+        "twitter": "Twitter",
+        "facebook": "Facebook",
+        "pinterest": "Pinterest",
+        "instagram": "Instagram",
+        "tiktok": "TikTok",
+        "tumblr": "Tumblr",
+        "snapchat": "Snapchat",
+        "youtube": "YouTube",
+        "vimeo": "Vimeo"
+      }
+    },
+    "continue_shopping": "Continua a fare acquisti",
+    "search": {
+      "search": "Cerca",
+      "reset": "Cancella termine di ricerca"
+    },
+    "cart": {
+      "view_cart": "Visualizza carrello",
+      "item_added": "Articolo aggiunto al tuo carrello"
+    },
+    "share": {
+      "copy_to_clipboard": "Copia link",
+      "share_url": "Link",
+      "success_message": "Link copiato negli appunti",
+      "close": "Chiudi",
+      "share": "Condividi"
+    },
+    "pagination": {
+      "label": "Paginazione",
+      "page": "Pagina {{ number }}",
+      "next": "Pagina successiva",
+      "previous": "Pagina precedente"
+    }
+  },
+  "newsletter": {
+    "label": "Email",
+    "success": "Grazie per esserti iscritto!",
+    "button_label": "Iscriviti"
+  },
+  "accessibility": {
+    "skip_to_text": "Passa al contenuto",
+    "close": "Chiudi",
+    "refresh_page": "Scegliere una selezione comporta un aggiornamento completo della pagina.",
+    "link_messages": {
+      "new_window": "Si apre in una nuova finestra."
+    },
+    "loading": "Caricamento...",
+    "total_reviews": "recensioni totali",
+    "star_reviews_info": "{{ rating_value }} su {{ rating_max }} stelle",
+    "collapsible_content_title": "Contenuto ripiegabile",
+    "vendor": "Venditore",
+    "unit_price_separator": "per"
+  },
+  "sections": {
+    "header": {
+      "announcement": "Annuncio",
+      "menu": "Menu",
+      "cart_count": {
+        "one": "{{ count }} articolo",
+        "other": "{{ count }} articoli"
+      }
+    },
+    "footer": {
+      "payment": "Metodi di pagamento"
+    },
+    "cart": {
+      "title": "Il tuo carrello",
+      "caption": "Articoli del carrello",
+      "remove_title": "Rimuovi {{ title }}",
+      "empty": "Il tuo carrello è vuoto",
+      "subtotal": "Subtotale",
+      "note": "Istruzioni speciali per l'ordine",
+      "note_placeholder": "Aggiungi una nota al tuo ordine...",
+      "checkout": "Procedi al pagamento",
+      "discounts": "Sconti",
+      "taxes_and_shipping_at_checkout": "Tasse e spedizione calcolate al momento del pagamento",
+      "taxes_included_but_shipping_at_checkout": "Tasse incluse e spedizione calcolata al momento del pagamento",
+      "taxes_and_shipping_policy_at_checkout_html": "Tasse e <a href=\"{{ link }}\">spedizione</a> calcolate al momento del pagamento",
+      "taxes_included_and_shipping_policy_html": "Tasse incluse. <a href=\"{{ link }}\">Spedizione</a> calcolata al momento del pagamento.",
+      "update": "Aggiorna carrello",
+      "login": {
+        "title": "Hai un account?",
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Accedi</a> per pagare più velocemente."
+      }
+    },
+    "featured_collection": {
+      "view_all": "Vedi tutto",
+      "view_all_label": "Vedi tutti i prodotti nella collezione {{ collection_name }}"
+    },
+    "slideshow": {
+      "previous_slide": "Diapositiva precedente",
+      "next_slide": "Diapositiva successiva",
+      "load_slide": "Carica diapositiva {{ slide_number }}"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Aggiungi al carrello",
+      "sold_out": "Esaurito",
+      "unavailable": "Non disponibile",
+      "on_sale": "In offerta",
+      "new": "Nuovo",
+      "quantity": {
+        "label": "Quantità",
+        "input_label": "Quantità per {{ product }}",
+        "increase": "Aumenta quantità",
+        "decrease": "Diminuisci quantità"
+      },
+      "price": {
+        "from_price_html": "Da {{ price }}",
+        "regular_price": "Prezzo regolare",
+        "sale_price": "Prezzo di vendita",
+        "unit_price": "Prezzo unitario"
+      },
+      "share": "Condividi questo prodotto",
+      "vendor": "Venditore",
+      "description": "Descrizione",
+      "choose_options": "Scegli le opzioni",
+      "quick_view": "Visualizzazione rapida",
+      "zoom": "Zoom",
+      "view_full_details": "Vedi dettagli completi"
+    }
+  },
+  "templates": {
+    "search": {
+      "no_results": "Nessun risultato trovato per \"{{ terms }}\". Controlla l'ortografia o usa una parola o frase diversa.",
+      "results_for_html": "Risultati della ricerca per \"{{ terms }}\"",
+      "title": "Risultati della ricerca",
+      "search_suggestions": "Suggerimenti di ricerca"
+    },
+    "cart": {
+      "cart": "Carrello"
+    },
+    "404": {
+      "title": "Pagina non trovata",
+      "subtext": "404"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Account",
+      "details": "Dettagli account",
+      "view_addresses": "Visualizza indirizzi",
+      "return": "Torna ai dettagli dell'account"
+    },
+    "account_fallback": "Account",
+    "log_in": "Accedi",
+    "log_out": "Esci"
+  },
+  "onboarding": {
+    "product_title": "Titolo prodotto di esempio",
+    "collection_title": "Nome della tua collezione"
+  }
+}

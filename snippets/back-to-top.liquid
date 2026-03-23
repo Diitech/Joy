@@ -1,0 +1,16 @@
+{% comment %}
+  Joy Theme - Back to Top Button Snippet
+{% endcomment %}
+
+{%- if settings.enable_back_to_top -%}
+  <button
+    type="button"
+    class="back-to-top"
+    aria-label="{{ 'general.back_to_top' | t | default: 'Back to top' }}"
+    style="--back-to-top-background: {{ settings.back_to_top_background }}; --back-to-top-color: {{ settings.back_to_top_color }};"
+  >
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 16V4M10 4L4 10M10 4L16 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+{%- endif -%}

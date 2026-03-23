@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main-login": {
+      "type": "main-login",
+      "settings": {
+        "show_recover_password": true,
+        "show_guest_checkout": true
+      }
+    }
+  },
+  "order": [
+    "main-login"
+  ]
+}

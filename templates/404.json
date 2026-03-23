@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main-404": {
+      "type": "main-404",
+      "settings": {
+        "heading": "Page not found",
+        "text": "The page you were looking for doesn't exist. Here are some helpful links:",
+        "button_label": "Continue shopping",
+        "button_link": "/"
+      }
+    }
+  },
+  "order": [
+    "main-404"
+  ]
+}
